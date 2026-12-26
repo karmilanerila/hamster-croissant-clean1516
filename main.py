@@ -23,6 +23,8 @@ def output_path() -> Path:
 
 
 def main() -> None:
+    if not ARTWORK.is_file():
+        raise SystemExit(f"artwork missing: {ARTWORK.name}")
     data = ARTWORK.read_bytes()
     if not data:
         raise SystemExit("artwork is empty")
